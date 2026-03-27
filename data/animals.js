@@ -30,9 +30,4 @@ const ANIMALS = [
   { id: 'thrumbo',    name: 'Thrumbo',        emoji: '🦏', nutDay: 2.30, category: 'Combat',   note: 'Élite, laine' },
   { id: 'elephant',   name: 'Éléphant',       emoji: '🐘', nutDay: 2.10, category: 'Combat',   note: 'Pack, combat' },
   
-  // Pack / transport
-  { id: 'dromedary',  name: 'Dromadaire',     emoji: '🐪', nutDay: 0.86, category: 'Pack',     note: 'Caravane' },
-  { id: 'alpaca',     name: 'Alpaga',         emoji: '🦙', nutDay: 0.42, category: 'Pack',     note: 'Laine, pack' },
-  { id: 'muffalo',    name: 'Muffalo',        emoji: '🦬', nutDay: 1.00, category: 'Pack',     note: 'Laine, lait, pack' },
-  { id: 'yak',        name: 'Yak',            emoji: '🐂', nutDay: 0.95, category: 'Pack',     note: 'Lait, pack' },
 ];
