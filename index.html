@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RimWorld — Calculatrice Agricole</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="scanlines"></div>
+  <div class="noise"></div>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">◈</span>
+        <div>
+          <div class="logo-title">RIMWORLD</div>
+          <div class="logo-sub">Agricultural Calculator v1.6</div>
+        </div>
+      </div>
+      <div class="header-stat">
+        <span class="hs-label">Colonie active</span>
+        <span class="hs-val" id="colonyName">Unnamed Colony</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="layout">
+
+      <!-- Panneau Animaux -->
+      <section class="panel" id="panel-animals">
+        <div class="panel-header">
+          <span class="panel-title">// ANIMAUX</span>
+          <span class="panel-count"><span id="totalAnimals">0</span> unités</span>
+        </div>
+
+        <div class="search-row">
+          <input type="text" id="animalSearch" placeholder="Filtrer animaux..." class="search-input" oninput="filterAnimals()">
+          <button class="btn-reset" onclick="resetAll()">Réinitialiser</button>
+        </div>
+
+        <div class="animal-list" id="animalList"></div>
+      </section>
+
+      <!-- Colonne de droite -->
+      <div class="right-col">
+
+        <!-- Paramètres -->
+        <section class="panel" id="panel-settings">
+          <div class="panel-header">
+            <span class="panel-title">// PARAMÈTRES</span>
+          </div>
+
+          <div class="setting-block">
+            <label class="setting-label">Fertilité du sol</label>
+            <div class="slider-row">
+              <input type="range" id="fertility" min="50" max="200" step="10" value="100" oninput="update()">
+              <span class="slider-val" id="fertilityVal">100%</span>
+            </div>
+            <div class="setting-hint">Normal = 100% · Riche = 140% · Pauvre = 70%</div>
+          </div>
+
+          <div class="setting-block">
+            <label class="setting-label">Buffer de sécurité</label>
+            <div class="slider-row">
+              <input type="range" id="buffer" min="0" max="100" step="5" value="20" oninput="update()">
+              <span class="slider-val" id="bufferVal">+20%</span>
+            </div>
+            <div class="setting-hint">Marge pour hivers, naissances, blessures...</div>
+          </div>
+
+          <div class="setting-block">
+            <label class="setting-label">Saison</label>
+            <div class="season-btns">
+              <button class="season-btn active" data-mult="1.0" onclick="setSeason(this)">Printemps</button>
+              <button class="season-btn" data-mult="1.0" onclick="setSeason(this)">Été</button>
+              <button class="season-btn" data-mult="0.5" onclick="setSeason(this)">Automne</button>
+              <button class="season-btn" data-mult="0" onclick="setSeason(this)">Hiver</button>
+            </div>
+            <div class="setting-hint">Affecte fortement la vitesse de croissance</div>
+          </div>
+        </section>
+
+        <!-- Bilan -->
+        <section class="panel" id="panel-summary">
+          <div class="panel-header">
+            <span class="panel-title">// BILAN NUTRITIONNEL</span>
+          </div>
+          <div class="summary-grid">
+            <div class="sum-card">
+              <div class="sum-label">Nutrition / jour</div>
+              <div class="sum-val" id="sumNut">0.00</div>
+              <div class="sum-unit">nut/j</div>
+            </div>
+            <div class="sum-card">
+              <div class="sum-label">Avec buffer</div>
+              <div class="sum-val" id="sumNutBuf">0.00</div>
+              <div class="sum-unit">nut/j</div>
+            </div>
+            <div class="sum-card">
+              <div class="sum-label">Animaux total</div>
+              <div class="sum-val" id="sumAnimals">0</div>
+              <div class="sum-unit">unités</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Résultats cultures -->
+        <section class="panel" id="panel-plants">
+          <div class="panel-header">
+            <span class="panel-title">// CULTURES RECOMMANDÉES</span>
+          </div>
+          <div id="plantResults" class="plant-results"></div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <span>Données RimWorld 1.6 vanilla • <a href="https://rimworldwiki.com" target="_blank">rimworldwiki.com</a></span>
+  </footer>
+
+  <script src="data/animals.js"></script>
+  <script src="data/plants.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
